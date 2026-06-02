@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Wedding Of Mif & Mustika</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#faf7f2;
+color:#333;
+overflow-x:hidden;
+}
+
+.cover{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('foto-cover.jpg');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:9999;
+color:white;
+padding:20px;
+}
+
+.cover-content{
+max-width:500px;
+}
+
+.cover h1{
+font-size:3rem;
+font-family:Calibri,sans-serif;
+font-weight:bold;
+}
+
+.cover p{
+margin:10px 0;
+}
+
+.open-btn{
+margin-top:20px;
+padding:14px 30px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+background:#d4af37;
+color:white;
+}
+
+.section{
+padding:70px 20px;
+max-width:1000px;
+margin:auto;
+text-align:center;
+}
+
+.title{
+font-family:Calibri,sans-serif;
+font-size:2.8rem;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+.couple{
+margin-top:40px;
+}
+
+.couple h2{
+font-family:Calibri,sans-serif;
+font-size:2.2rem;
+font-weight:bold;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 4px 20px rgba(0,0,0,.08);
+margin-top:20px;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:15px;
+min-width:90px;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.number{
+font-size:28px;
+font-weight:bold;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 24px;
+background:#b89b5e;
+color:white;
+text-decoration:none;
+border-radius:30px;
+margin-top:15px;
+}
+
+.rekening{
+background:white;
+padding:20px;
+margin-top:15px;
+border-radius:15px;
+}
+
+textarea,
+input,
+select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#b89b5e;
+color:white;
+margin-top:15px;
+cursor:pointer;
+}
+
+footer{
+padding:40px;
+text-align:center;
+background:#eee;
+}
+
+.qris{
+width:250px;
+max-width:100%;
+border-radius:10px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cover" id="cover">
+
+<div class="cover-content">
+
+<p>The Wedding Of</p>
+
+<h1>
+MIFTAH
+<h1>
+&
+<h1>
+MUSTIKA
+</h1>
+
+<p>
+06 Juni 2026
+</p>
+
+<br>
+
+<p>Kepada Yth.</p>
+
+<h3>Tamu Undangan</h3>
+
+<button
+class="open-btn"
+onclick="openInvitation()">
+
+Buka Undangan
+
+</button>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<section class="section">
+
+<p>The Wedding Of</p>
+
+<h1 class="title">
+MIFTAKHUL JANNAH
+&
+SITI MUSTIKA
+</h1>
+
+<p>
+Dengan memohon rahmat dan ridho Allah SWT,
+kami bermaksud mengundang Bapak/Ibu/Saudara/i
+untuk hadir pada acara pernikahan kami.
+</p>
+
+<div class="couple">
+
+<div class="card">
+
+<h2>
+MIFTAKHUL JANNAH (MIF)
+</h2>
+
+<p>
+Putra dari
+Bpk. Kusnadi
+&
+Ibu Anati (Almh)
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>
+SITI MUSTIKA (MUSTIKA)
+</h2>
+
+<p>
+Putri dari
+Bpk. Casana
+&
+Ibu Sunesi (Almh)
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h1 class="title">
+Menuju Hari Bahagia
+</h1>
+
+<div class="countdown">
+
+<div class="box">
+<div class="number" id="days">0</div>
+Hari
+</div>
+
+<div class="box">
+<div class="number" id="hours">0</div>
+Jam
+</div>
+
+<div class="box">
+<div class="number" id="minutes">0</div>
+Menit
+</div>
+
+<div class="box">
+<div class="number" id="seconds">0</div>
+Detik
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h1 class="title">
+Akad & Resepsi
+</h1>
+
+<div class="card">
+
+<h2>
+Sabtu, 06 Juni 2026
+</h2>
+
+<br>
+
+<p>
+Pukul 08.00 WIB s/d Selesai
+</p>
+
+<br>
+
+<p>
+Rumah Mempelai Wanita
+</p>
+
+<p>
+Blok Kamis RT. 013 RW. 006
+</p>
+
+<p>
+Desa Suranenggala Lor
+</p>
+
+<p>
+Kec. Suranenggala
+</p>
+
+<p>
+Kab. Cirebon
+</p>
+
+<a
+class="btn"
+href="https://goo.gl/maps/b9M7ENBMXrSyyirM7?g_st=ac"
+target="_blank">
+
+Buka Google Maps
+
+</a>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h1 class="title">
+Galeri Foto
+</h1>
+
+<div class="gallery">
+
+<img src="foto1.jpg" alt="Foto 1">
+
+<img src="foto2.jpg" alt="Foto 2">
+
+<img src="foto3.jpg" alt="Foto 3">
+
+<img src="foto4.jpg" alt="Foto 4">
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h1 class="title">
+Amplop Digital
+</h1>
+
+<div class="rekening">
+
+<h3>Bank BRI</h3>
+
+<br>
+
+<p>
+060101035229504
+</p>
+
+<p>
+a.n. SITI MUSTIKA
+</p>
+
+</div>
+
+<div class="rekening">
+
+<h3>DANA</h3>
+
+<br>
+
+<p>
+081319446687
+</p>
+
+<p>
+a.n. MIFTAKHUL JANNAH
+</p>
+
+</div>
+
+<div class="rekening">
+
+<h3>QRIS</h3>
+
+<br>
+
+<img
+src="qris.jpg"
+class="qris"
+alt="QRIS">
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h1 class="title">
+RSVP Kehadiran
+</h1>
+
+<div class="card">
+
+<form id="rsvpForm">
+
+<label>Nama Tamu</label>
+
+<input
+type="text"
+id="nama"
+placeholder="Masukkan Nama"
+required>
+
+<br><br>
+
+<label>Konfirmasi Kehadiran</label>
+
+<select
+id="kehadiran"
+required>
+
+<option value="">
+-- Pilih Kehadiran --
+</option>
+
+<option value="Hadir">
+Hadir
+</option>
+
+<option value="Tidak Hadir">
+Tidak Hadir
+</option>
+
+</select>
+
+<br><br>
+
+<label>Ucapan & Doa</label>
+
+<textarea
+id="ucapan"
+rows="5"
+placeholder="Tulis ucapan dan doa...">
+</textarea>
+
+<br>
+
+<button type="submit">
+Kirim RSVP
+</button>
+
+</form>
+
+<br>
+
+<div id="pesan"></div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h1 class="title">
+Ucapan & Doa
+</h1>
+
+<div class="card">
+
+<p>
+Berikan doa terbaik untuk kedua mempelai.
+</p>
+
+<br>
+
+<textarea
+rows="6"
+placeholder="Tulis ucapan dan doa Anda di sini...">
+</textarea>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>
+Terima Kasih
+</h2>
+
+<br>
+
+<p>
+Merupakan suatu kehormatan dan kebahagiaan
+bagi kami apabila Bapak/Ibu/Saudara/i
+berkenan hadir dan memberikan doa restu.
+</p>
+
+<br>
+
+<p>
+Kami yang berbahagia
+</p>
+
+<br>
+
+<h3>
+MIFTAKHUL JANNAH
+<h3>
+&
+<h3>
+SITI MUSTIKA
+</h3>
+
+</footer>
+
+<script>
+
+function openInvitation(){
+
+document
+.getElementById("cover")
+.style.display="none";
+
+document
+.getElementById("music")
+.play();
+
+}
+
+const targetDate =
+new Date(
+"June 06, 2026 08:00:00"
+).getTime();
+
+setInterval(() => {
+
+const now =
+new Date().getTime();
+
+const distance =
+targetDate - now;
+
+const days =
+Math.floor(
+distance /
+(1000*60*60*24)
+);
+
+const hours =
+Math.floor(
+(distance %
+(1000*60*60*24))
+/
+(1000*60*60)
+);
+
+const minutes =
+Math.floor(
+(distance %
+(1000*60*60))
+/
+(1000*60)
+);
+
+const seconds =
+Math.floor(
+(distance %
+(1000*60))
+/
+1000
+);
+
+document
+.getElementById("days")
+.innerHTML = days;
+
+document
+.getElementById("hours")
+.innerHTML = hours;
+
+document
+.getElementById("minutes")
+.innerHTML = minutes;
+
+document
+.getElementById("seconds")
+.innerHTML = seconds;
+
+},1000);
+const scriptURL =
+"https://script.google.com/macros/s/AKfycbyBAFhO8fScVZWMET3TCKPOL6-jSKg4X_YCntGV3RqO5upKFARcumA7o7QKf1RgfTyN/exec";
+
+const form =
+document.getElementById("rsvpForm");
+
+if(form){
+
+form.addEventListener(
+"submit",
+async function(e){
+
+e.preventDefault();
+
+const data = {
+
+nama:
+document.getElementById("nama").value,
+
+kehadiran:
+document.getElementById("kehadiran").value,
+
+ucapan:
+document.getElementById("ucapan").value
+
+};
+
+try{
+
+await fetch(scriptURL,{
+method:"POST",
+body:JSON.stringify(data)
+});
+
+document.getElementById("pesan").innerHTML =
+"Terima kasih, RSVP berhasil dikirim.";
+
+form.reset();
+
+}catch(error){
+
+document.getElementById("pesan").innerHTML =
+"Gagal mengirim RSVP.";
+
+}
+
+});
+
+}
+</script>
+
+</body>
+</html>
